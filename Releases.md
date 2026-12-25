@@ -1,0 +1,14 @@
+# Release Updates
+
+## Version 0.1.0
+
+First release of finder-in-obsidian: a tab that works like the list view of the macOS Finder.
+
+- Folders and files in one tree, folders expand in place
+- Columns for name, date modified, size and kind, click a title to sort
+- Notes open in their own tab, the Finder tab stays as it is
+- Keyboard navigation, drag and drop, and a right-click menu
+- Hide folders, and show them again in settings
+- Traditional Chinese and English
+
+Based on [File Tree Alternative](https://github.com/ozntel/file-tree-alternative) by Ozan Tellioglu.

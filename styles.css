@@ -1,0 +1,140 @@
+div.workspace-leaf-content[data-type='finder-in-obsidian'] > div.view-content {
+    padding: 0;
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.finder-tab {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Room to right click or drop next to the rows */
+    padding: 0 8px 40px;
+    font-size: var(--font-ui-small, 13px);
+    color: var(--text-normal);
+    user-select: none;
+    outline: none;
+}
+
+.finder-tab-header,
+.finder-tab-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px 80px 110px;
+    align-items: center;
+}
+
+.finder-tab-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 28px;
+    margin-bottom: 4px;
+    background: var(--background-primary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller, 12px);
+}
+
+.finder-tab-header .is-sorted {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+.finder-tab-sort-arrow {
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+}
+
+.finder-tab-sort-arrow.is-descending {
+    transform: rotate(90deg);
+}
+
+.finder-tab-row {
+    height: 26px;
+    border-radius: 5px;
+    scroll-margin: 32px 0 4px;
+}
+
+.finder-tab-cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.finder-tab-row .finder-tab-cell:not(.finder-tab-name) {
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller, 12px);
+}
+
+.finder-tab-cell.finder-tab-size {
+    justify-content: flex-end;
+}
+
+.finder-tab-arrow {
+    display: flex;
+    flex-shrink: 0;
+    width: 18px;
+    color: var(--text-muted);
+}
+
+.finder-tab-arrow svg {
+    transition: transform 100ms ease-out;
+}
+
+.finder-tab-arrow svg.is-open {
+    transform: rotate(90deg);
+}
+
+.finder-tab-icon {
+    flex-shrink: 0;
+    margin: 0 6px 0 2px;
+    color: var(--text-muted);
+}
+
+.is-folder .finder-tab-icon {
+    color: var(--interactive-accent);
+}
+
+.finder-tab-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+    .finder-tab-row:hover {
+        background-color: var(--background-modifier-hover);
+    }
+}
+
+.finder-tab-row.is-selected {
+    background-color: var(--background-modifier-active-hover, var(--background-modifier-hover));
+}
+
+/* Stronger while the keyboard works on this tab */
+.finder-tab:focus .finder-tab-row.is-selected,
+.finder-tab:focus .finder-tab-row.is-selected .finder-tab-cell,
+.finder-tab:focus .finder-tab-row.is-selected svg {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.finder-tab.is-drop-target,
+.finder-tab-row.is-drop-target {
+    box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+
+/* Narrow tab: drop the less important columns first */
+@container (max-width: 620px) {
+    .finder-tab-header,
+    .finder-tab-row {
+        grid-template-columns: minmax(0, 1fr) 80px;
+    }
+
+    .finder-tab-mtime,
+    .finder-tab-kind {
+        display: none;
+    }
+}
