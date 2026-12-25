@@ -139,6 +139,13 @@ div.workspace-leaf-content[data-type='finder-in-obsidian'] > div.view-content {
     }
 }
 
+/* Settings */
+
+.finder-tab-link-icon {
+    display: inline-flex;
+    margin-inline-end: 6px;
+}
+
 /* Dialogs */
 
 .finder-tab-modal-input {
