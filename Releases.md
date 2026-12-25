@@ -1,5 +1,9 @@
 # Release Updates
 
+## Version 0.1.4
+
+- Add GitHub star and issue links to settings
+
 ## Version 0.1.3
 
 - Requires Obsidian 1.13.0 or newer, settings show up in the settings search
