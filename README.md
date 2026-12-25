@@ -27,8 +27,11 @@ The plugin works on desktop only.
 
 ```
 npm install
+npm run check
 npm run build
 ```
+
+`npm run check` runs the checks of the Obsidian plugin review. CI runs them too, and publishes no release when they fail.
 
 Copy `dist/main.js`, `manifest.json` and `styles.css` to `.obsidian/plugins/finder-tab/` in your vault.
 

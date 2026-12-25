@@ -53,11 +53,18 @@ jobs:
               with:
                   node-version: 22
 
+            - name: Install
+              if: steps.version.outputs.release == 'true'
+              run: npm install --no-audit --no-fund
+
+            # Nothing gets published when the plugin review would reject it
+            - name: Check
+              if: steps.version.outputs.release == 'true'
+              run: npm run check
+
             - name: Build
               if: steps.version.outputs.release == 'true'
-              run: |
-                  npm install --no-audit --no-fund
-                  npm run build
+              run: npm run build
 
             - name: Prepare release notes and assets
               if: steps.version.outputs.release == 'true'

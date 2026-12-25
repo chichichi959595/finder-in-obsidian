@@ -7,7 +7,10 @@
         "dev": "rollup -c -w --bundleConfigAsCjs",
         "build": "NODE_ENV=production rollup -c --bundleConfigAsCjs",
         "release": "node scripts/release.mjs",
-        "lint": "eslint ."
+        "lint": "eslint . --max-warnings 0",
+        "typecheck": "tsc --noEmit",
+        "check:submission": "node scripts/check-submission.mjs",
+        "check": "npm run check:submission && npm run typecheck && npm run lint"
     },
     "keywords": [],
     "author": "",
