@@ -1,5 +1,10 @@
 # Release Updates
 
+## Version 0.1.1
+
+- Renamed to Finder Tab (`finder-tab`), because plugin IDs and names may not contain "obsidian"
+- Requires Obsidian 1.0.0 or newer
+
 ## Version 0.1.0
 
 First release of finder-in-obsidian: a tab that works like the list view of the macOS Finder.

@@ -1,6 +1,6 @@
 {
-    "name": "finder-in-obsidian",
-    "version": "0.1.0",
+    "name": "finder-tab",
+    "version": "0.1.1",
     "description": "Browse the vault in a tab that works like the list view of the macOS Finder: folders expand in place.",
     "main": "main.js",
     "scripts": {

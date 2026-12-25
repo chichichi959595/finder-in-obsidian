@@ -1,4 +1,4 @@
-# finder-in-obsidian
+# Finder Tab
 
 在 Obsidian 裡開一個像 macOS Finder 列表模式的分頁：資料夾和檔案在同一棵樹裡，點資料夾就在原地展開。
 
@@ -24,7 +24,7 @@ npm install
 npm run build
 ```
 
-把 `dist/main.js`、`manifest.json`、`styles.css` 放進 vault 的 `.obsidian/plugins/finder-in-obsidian/`。
+把 `dist/main.js`、`manifest.json`、`styles.css` 放進 vault 的 `.obsidian/plugins/finder-tab/`。
 
 ## 來源
 
