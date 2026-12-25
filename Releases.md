@@ -1,5 +1,11 @@
 # Release Updates
 
+## Version 0.1.2
+
+- README in English and Traditional Chinese
+- MIT license file
+- Release files come with GitHub artifact attestations
+
 ## Version 0.1.1
 
 - Renamed to Finder Tab (`finder-tab`), because plugin IDs and names may not contain "obsidian"

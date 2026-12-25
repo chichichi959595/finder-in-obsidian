@@ -1,7 +1,7 @@
 {
     "id": "finder-tab",
     "name": "Finder Tab",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "minAppVersion": "1.0.0",
     "description": "Browse the vault in a tab that works like the list view of the macOS Finder: folders expand in place.",
     "author": "Hayden",

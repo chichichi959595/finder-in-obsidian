@@ -9,6 +9,9 @@ on:
 
 permissions:
     contents: write
+    # Both are needed to sign the release files
+    id-token: write
+    attestations: write
 
 concurrency:
     group: release
@@ -71,6 +74,12 @@ jobs:
                   fi
                   mkdir release
                   cp dist/main.js manifest.json styles.css release/
+
+            - name: Attest release assets
+              if: steps.version.outputs.release == 'true'
+              uses: actions/attest@v4
+              with:
+                  subject-path: release/*
 
             - name: Create GitHub release
               if: steps.version.outputs.release == 'true'
