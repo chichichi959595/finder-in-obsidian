@@ -11,7 +11,15 @@
         "moduleResolution": "node",
         "importHelpers": true,
         "allowSyntheticDefaultImports": true,
-        "lib": ["dom", "es5", "scripthost", "es2015"]
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "es2021"
+        ],
+        "skipLibCheck": true
     },
-    "include": ["**/*.ts", "**/*.tsx"]
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.tsx"
+    ]
 }

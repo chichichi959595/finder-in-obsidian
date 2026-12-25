@@ -8,7 +8,8 @@ import { openFileInNewTab } from 'utils/Utils';
 // A constant, because Obsidian already asks for the type while the view is constructed
 export const FINDER_VIEW_TYPE = 'finder-in-obsidian';
 
-export type FinderSortColumn = 'name' | 'mtime' | 'size' | 'kind';
+const SORT_COLUMNS = ['name', 'mtime', 'size', 'kind'] as const;
+export type FinderSortColumn = typeof SORT_COLUMNS[number];
 
 // Saved with the workspace, so every tab keeps its own open folders and sorting
 export type FinderState = {
@@ -48,12 +49,14 @@ export class FinderView extends ItemView {
         return { ...super.getState(), ...this.finderState };
     }
 
-    async setState(state: any, result: ViewStateResult): Promise<void> {
+    async setState(state: unknown, result: ViewStateResult): Promise<void> {
         await super.setState(state, result);
+        // Comes from a file, so nothing in it is certain
+        const saved = (state ?? {}) as Partial<FinderState>;
         this.finderState = {
-            openFolders: Array.isArray(state?.openFolders) ? state.openFolders : this.finderState.openFolders,
-            sortBy: ['name', 'mtime', 'size', 'kind'].includes(state?.sortBy) ? state.sortBy : this.finderState.sortBy,
-            sortDescending: typeof state?.sortDescending === 'boolean' ? state.sortDescending : this.finderState.sortDescending,
+            openFolders: Array.isArray(saved.openFolders) ? saved.openFolders : this.finderState.openFolders,
+            sortBy: SORT_COLUMNS.includes(saved.sortBy) ? saved.sortBy : this.finderState.sortBy,
+            sortDescending: typeof saved.sortDescending === 'boolean' ? saved.sortDescending : this.finderState.sortDescending,
         };
         this.render();
     }

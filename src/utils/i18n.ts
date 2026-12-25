@@ -3,7 +3,6 @@ const zhTW = {
     'Hide Folder': '隱藏資料夾',
     'Hidden Folders': '隱藏的資料夾',
     'To hide a folder and the files in it, right-click the folder in the Finder tab and choose "Hide Folder".': '要隱藏資料夾和裡面的檔案，在 Finder 分頁對它按右鍵，選「隱藏資料夾」。',
-    'Unhide': '取消隱藏',
     'Delete': '刪除',
     'Rename': '重新命名',
     'Open in a new tab': '在新分頁開啟',
@@ -59,5 +58,5 @@ export const getLanguage = () => language;
 
 export const t = (key: TextKey, params: { [name: string]: string | number } = {}): string => {
     const text: string = language === 'zh-TW' ? zhTW[key] : key;
-    return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
+    return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in params ? String(params[name]) : match));
 };

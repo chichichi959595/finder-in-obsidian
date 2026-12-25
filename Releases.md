@@ -1,5 +1,12 @@
 # Release Updates
 
+## Version 0.1.3
+
+- Requires Obsidian 1.13.0 or newer, settings show up in the settings search
+- Deleting follows the "Deleted files" preference of Obsidian
+- Failed actions show a notice
+- Enter no longer submits a name while an input method is composing
+
 ## Version 0.1.2
 
 - README in English and Traditional Chinese

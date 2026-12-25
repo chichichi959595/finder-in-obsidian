@@ -1,6 +1,7 @@
 import FinderPlugin from './main';
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import { App, PluginSettingTab, SettingDefinitionItem } from 'obsidian';
 import { Language, setLanguage, t } from 'utils/i18n';
+import { runAction } from 'utils/Utils';
 
 export interface FinderSettings {
     language: Language;
@@ -20,35 +21,34 @@ export class FinderSettingsTab extends PluginSettingTab {
         this.plugin = plugin;
     }
 
-    display(): void {
-        const { containerEl } = this;
-        containerEl.empty();
+    getSettingDefinitions(): SettingDefinitionItem[] {
+        return [
+            {
+                name: '語言 / Language',
+                control: { type: 'dropdown', key: 'language', options: { 'zh-TW': '繁體中文', en: 'English' } },
+            },
+            {
+                type: 'list',
+                id: 'hidden-folders',
+                heading: t('Hidden Folders'),
+                emptyState: t('To hide a folder and the files in it, right-click the folder in the Finder tab and choose "Hide Folder".'),
+                items: this.plugin.settings.hiddenFolders.map((path) => ({ name: path })),
+                // Only takes the folder off this list, which shows it again
+                onDelete: (index) => runAction(this.unhideFolder(index)),
+            },
+        ];
+    }
 
-        new Setting(containerEl).setName('語言 / Language').addDropdown((dropdown) => {
-            dropdown
-                .addOption('zh-TW', '繁體中文')
-                .addOption('en', 'English')
-                .setValue(this.plugin.settings.language)
-                .onChange(async (value: Language) => {
-                    this.plugin.settings.language = value;
-                    setLanguage(value);
-                    await this.plugin.saveSettings();
-                    this.plugin.refreshLanguage();
-                    this.display();
-                });
-        });
+    async setControlValue(key: string, value: unknown): Promise<void> {
+        await super.setControlValue(key, value);
+        if (key !== 'language') return;
+        setLanguage(this.plugin.settings.language);
+        this.plugin.refreshLanguage();
+        this.update();
+    }
 
-        new Setting(containerEl)
-            .setName(t('Hidden Folders'))
-            .setDesc(t('To hide a folder and the files in it, right-click the folder in the Finder tab and choose "Hide Folder".'));
-
-        for (const path of this.plugin.settings.hiddenFolders) {
-            new Setting(containerEl).setName(path).addButton((button) =>
-                button.setButtonText(t('Unhide')).onClick(async () => {
-                    await this.plugin.setHiddenFolders(this.plugin.settings.hiddenFolders.filter((p) => p !== path));
-                    this.display();
-                })
-            );
-        }
+    private async unhideFolder(index: number) {
+        await this.plugin.setHiddenFolders(this.plugin.settings.hiddenFolders.filter((_path, i) => i !== index));
+        this.update();
     }
 }

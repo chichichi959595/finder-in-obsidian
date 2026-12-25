@@ -121,7 +121,7 @@ export function Finder(props: FinderProps) {
             else if (item.parent && !item.parent.isRoot()) onSelect(item.parent);
         } else if (e.key === 'Enter' && item) {
             if (item instanceof TFolder) onSetFolderOpen(item, !isOpen(item));
-            else onOpenFile(item as TFile);
+            else if (item instanceof TFile) onOpenFile(item);
         } else {
             return;
         }

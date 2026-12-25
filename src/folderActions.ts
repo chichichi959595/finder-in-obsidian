@@ -11,11 +11,11 @@ export const moveDroppedItems = async (params: { e: React.DragEvent; targetFolde
     let data = e.dataTransfer.getData('application/json');
     if (data !== '') {
         try {
-            let dataJson = JSON.parse(data);
+            const { filePath, folderPath } = JSON.parse(data) as { filePath?: string; folderPath?: string };
 
             // File Drop
-            if (dataJson['filePath']) {
-                const file = plugin.app.vault.getAbstractFileByPath(dataJson['filePath']);
+            if (filePath) {
+                const file = plugin.app.vault.getAbstractFileByPath(filePath);
                 if (file) {
                     const targetPath = normalizePath(targetFolder.isRoot() ? file.name : `${targetFolder.path}/${file.name}`);
                     if (file.path === targetPath) {
@@ -27,16 +27,15 @@ export const moveDroppedItems = async (params: { e: React.DragEvent; targetFolde
                             await plugin.app.fileManager.renameFile(file, targetPath);
                         } catch (err) {
                             console.error('Failed to move file', err);
-                            new Notice(t('Failed to move file "{name}": {error}', { name: file.name, error: err.message || err }));
+                            new Notice(t('Failed to move file "{name}": {error}', { name: file.name, error: Util.getErrorMessage(err) }));
                         }
                     }
                 } else {
-                    new Notice(t('Could not find file: {path}', { path: dataJson['filePath'] }));
+                    new Notice(t('Could not find file: {path}', { path: filePath }));
                 }
             }
             // Folder Drop
-            else if (dataJson['folderPath']) {
-                const folderPath = dataJson.folderPath;
+            else if (folderPath) {
                 let folder = plugin.app.vault.getAbstractFileByPath(folderPath);
                 if (folder && folder instanceof TFolder) {
                     const isSelfOrChild = targetFolder.path === folder.path || targetFolder.path.startsWith(folder.path + '/');
@@ -53,7 +52,7 @@ export const moveDroppedItems = async (params: { e: React.DragEvent; targetFolde
                                 await plugin.app.fileManager.renameFile(folder, targetPath);
                             } catch (err) {
                                 console.error('Failed to move folder', err);
-                                new Notice(t('Failed to move folder "{name}": {error}', { name: folder.name, error: err.message || err }));
+                                new Notice(t('Failed to move folder "{name}": {error}', { name: folder.name, error: Util.getErrorMessage(err) }));
                             }
                         }
                     }
@@ -73,7 +72,7 @@ export const folderDragStarted = (params: { e: React.DragEvent; folder: TFolder;
     e.stopPropagation();
     e.dataTransfer.setData('application/json', JSON.stringify({ folderPath: folder.path }));
 
-    let dragManager = (plugin.app as any).dragManager;
+    const { dragManager } = plugin.app;
     if (dragManager) {
         try {
             if (typeof dragManager.dragFolder === 'function') {
@@ -117,7 +116,7 @@ export const addFolderMenuItems = (params: {
                     plugin,
                     t('Are you sure you want to delete folder "{name}" and all folders & files under it?', { name: folder.name }),
                     () => {
-                        plugin.app.vault.trash(folder, false);
+                        Util.runAction(plugin.app.fileManager.trashFile(folder));
                     }
                 );
                 confirmationModal.open();

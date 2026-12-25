@@ -138,3 +138,15 @@ div.workspace-leaf-content[data-type='finder-in-obsidian'] > div.view-content {
         display: none;
     }
 }
+
+/* Dialogs */
+
+.finder-tab-modal-input {
+    width: 100%;
+    height: 2.5em;
+    margin-bottom: 15px;
+}
+
+.finder-tab-modal-cancel {
+    float: right;
+}

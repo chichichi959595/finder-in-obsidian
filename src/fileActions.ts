@@ -24,7 +24,7 @@ export const fileDragStarted = (params: { e: React.DragEvent; file: TFile; plugi
     e.dataTransfer.setData('application/json', JSON.stringify({ filePath: file.path }));
 
     // Obsidian's own drag, for dropping into a note or another pane
-    const dragManager = (plugin.app as any).dragManager;
+    const { dragManager } = plugin.app;
     if (!dragManager) return;
     try {
         dragManager.onDragStart(e.nativeEvent, dragManager.dragFile(e.nativeEvent, file));
@@ -57,7 +57,7 @@ export const triggerContextMenu = (params: { file: TFile; e: React.MouseEvent; p
                 plugin,
                 t('Are you sure you want to delete the file "{name}"?', { name: file.extension === 'md' ? file.basename : file.name }),
                 function () {
-                    plugin.app.vault.trash(file, false);
+                    Util.runAction(plugin.app.fileManager.trashFile(file));
                 }
             );
             confirmationModal.open();
@@ -88,7 +88,7 @@ export const triggerContextMenu = (params: { file: TFile; e: React.MouseEvent; p
         menuItem.setIcon('documents');
         menuItem.onClick((ev: MouseEvent) => {
             const folder = file.parent.isRoot() ? '' : `${file.parent.path}/`;
-            plugin.app.vault.copy(file, normalizePath(`${folder}${file.basename} 1.${file.extension}`));
+            Util.runAction(plugin.app.vault.copy(file, normalizePath(`${folder}${file.basename} 1.${file.extension}`)));
         });
     });
 
