@@ -2,7 +2,7 @@
 /*
  * Prepares a release pull request.
  *
- *   npm run release -- <patch|minor|major|x.y.z> [--dry-run]
+ *   pnpm release <patch|minor|major|x.y.z> [--dry-run]
  *
  * 1. Bumps the version in package.json, manifest.json and versions.json
  * 2. Adds a "## Version x.y.z" section to Releases.md (generated from the branch commits) unless it already exists
@@ -57,7 +57,7 @@ const isGreater = (a, b) => {
 
 /* ------------- Checks ------------- */
 
-if (!versionArg) fail('Usage: npm run release -- <patch|minor|major|x.y.z> [--dry-run]');
+if (!versionArg) fail('Usage: pnpm release <patch|minor|major|x.y.z> [--dry-run]');
 if (!dryRun && git('status', '--porcelain', '--untracked-files=no') !== '') fail('Commit or stash your changes first, the working tree must be clean.');
 
 const manifest = readJson('manifest.json');

@@ -1,5 +1,5 @@
 # Publishes a GitHub release whenever main gets a manifest.json version that has no tag yet,
-# i.e. right after a pull request created by `npm run release` is merged.
+# i.e. right after a pull request created by `pnpm release` is merged.
 name: Release
 
 on:
@@ -48,6 +48,10 @@ jobs:
                       exit 1
                   fi
 
+            # Installs the pnpm version set in package.json
+            - uses: pnpm/action-setup@v6
+              if: steps.version.outputs.release == 'true'
+
             - uses: actions/setup-node@v4
               if: steps.version.outputs.release == 'true'
               with:
@@ -55,16 +59,16 @@ jobs:
 
             - name: Install
               if: steps.version.outputs.release == 'true'
-              run: npm install --no-audit --no-fund
+              run: pnpm install --frozen-lockfile
 
             # Nothing gets published when the plugin review would reject it
             - name: Check
               if: steps.version.outputs.release == 'true'
-              run: npm run check
+              run: pnpm check
 
             - name: Build
               if: steps.version.outputs.release == 'true'
-              run: npm run build
+              run: pnpm build
 
             - name: Prepare release notes and assets
               if: steps.version.outputs.release == 'true'

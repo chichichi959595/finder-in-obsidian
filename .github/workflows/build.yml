@@ -13,17 +13,20 @@ jobs:
         steps:
             - uses: actions/checkout@v4
 
+            # Installs the pnpm version set in package.json
+            - uses: pnpm/action-setup@v6
+
             - uses: actions/setup-node@v4
               with:
                   node-version: 22
 
             - name: Install
-              run: npm install --no-audit --no-fund
+              run: pnpm install --frozen-lockfile
 
             - name: Check
-              run: npm run check
+              run: pnpm check
 
             - name: Build
               run: |
-                  npm run build
+                  pnpm build
                   test -s dist/main.js

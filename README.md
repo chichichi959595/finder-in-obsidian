@@ -26,12 +26,12 @@ The plugin works on desktop only.
 ## Development
 
 ```
-npm install
-npm run check
-npm run build
+pnpm install
+pnpm check
+pnpm build
 ```
 
-`npm run check` runs the checks of the Obsidian plugin review. CI runs them too, and publishes no release when they fail.
+`pnpm check` runs the checks of the Obsidian plugin review. CI runs them too, and publishes no release when they fail.
 
 Copy `dist/main.js`, `manifest.json` and `styles.css` to `.obsidian/plugins/finder-tab/` in your vault.
 

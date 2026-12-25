@@ -2,7 +2,7 @@
 /*
  * Checks what the Obsidian plugin review rejects but eslint-plugin-obsidianmd does not report.
  *
- *   npm run check:submission
+ *   pnpm check:submission
  */
 import { existsSync, readFileSync } from 'fs';
 

@@ -10,7 +10,7 @@
         "lint": "eslint . --max-warnings 0",
         "typecheck": "tsc --noEmit",
         "check:submission": "node scripts/check-submission.mjs",
-        "check": "npm run check:submission && npm run typecheck && npm run lint"
+        "check": "pnpm check:submission && pnpm typecheck && pnpm lint"
     },
     "keywords": [],
     "author": "",
@@ -40,5 +40,6 @@
         "react": "18.2.0",
         "react-dom": "18.2.0",
         "react-icons": "4.12.0"
-    }
+    },
+    "packageManager": "pnpm@12.30.1"
 }
